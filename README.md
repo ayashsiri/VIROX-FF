@@ -1,20 +1,25 @@
 # VIROX FF
 
 ## Website preview
-The repository root `index.html` contains the first interactive VIROX FF website preview. It includes Home, Customize, Sound and VPN setup tabs; a local Start/Stop preview state; an in-page floating control panel; shape/size/opacity controls; icon and colour selection; and sound-feedback controls.
+The root `index.html` is the mobile-first interactive VIROX FF website preview. It includes Home, Customize, VPN and Sound tabs; a local start/stop preview; floating in-page controls; shape/size/opacity and icon/color customization; and sound feedback.
+
+### VPN profile setup
+The VPN page accepts a user-supplied WireGuard `.conf` profile and locally checks for the required Interface/Peer, PrivateKey, Address, PublicKey and Endpoint fields. It does not upload the configuration or display the private key. India and Singapore profiles are tracked separately in the current page session.
+
+**Important:** Profile validation is not a VPN connection. A browser page cannot create an Android device-wide VPN. The native Android app still needs Android `VpnService`, a WireGuard tunnel implementation, a reachable authorized server in each region, and secure key handling. No VPN server or credentials are included.
 
 ### Publish with GitHub Pages
 1. Open repository **Settings**.
 2. Select **Pages** under **Code and automation**.
-3. Under **Build and deployment**, choose **Deploy from a branch**.
+3. Under Build and deployment, choose **Deploy from a branch**.
 4. Select branch **main** and folder **/ (root)**, then press **Save**.
 5. Open the URL shown in Settings → Pages after deployment completes.
 
 ## Android app roadmap
-The website is being built first; the native Android app will follow after the website UI is reviewed. Login is intentionally postponed.
-
-## VPN requirements
-The website cannot create an Android device-wide VPN tunnel. The VPN screen currently reports setup requirements and does not fake a connected state. A native Android implementation can use Android `VpnService` with an authorized VPN provider/server, but a real tunnel requires valid server configuration and credentials (for example, a WireGuard or OpenVPN profile). No server, credentials or private keys are bundled.
+Website first, native Android app second. Login is intentionally postponed. Native work still required: Android project/build configuration, WireGuard tunnel integration, Android VPN permission flow, secure profile storage, server reachability checks, and device testing.
 
 ## Scope and limitations
-The floating panel and its switches are an in-page UI preview only. They do not control Free Fire, modify another app, inject code, bypass anti-cheat, or perform game actions. Ghost, Freeze and Teleport are preview labels only. The original APK contains protected/obfuscated internals; this project independently recreates general interface concepts and does not claim to recover or copy its source code.
+The floating panel and its switches are in-page UI previews only. They do not control Free Fire, modify another app, inject code, bypass anti-cheat, or perform game actions. Ghost, Freeze and Teleport are preview labels only. The supplied DELAYX V2.0 APK's manifest declares an Android VPN service, but the inspection did not identify a verified upstream VPN endpoint or reusable server credentials. This project independently recreates general interface concepts and does not claim to recover the original source code.
+
+## Original APK asset inventory
+The supplied APK includes image assets, 15 sound files, fonts and native libraries. These are inventoried for reference; the binary media assets have not yet been committed into this website, so the current page does not claim to play the original APK sounds.
