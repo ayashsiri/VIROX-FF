@@ -92,9 +92,9 @@ $('#wgFile').addEventListener('change',async e=>{
  const file=e.target.files&&e.target.files[0]; if(!file)return;
  if(file.size>65536){$('#wgResult').textContent='File too large. Select a normal WireGuard configuration under 64 KB.';return;}
  const text=await file.text();
- const hasInterface=/^\\s*\\[Interface\\]\\s*$/mi.test(text),hasPeer=/^\\s*\\[Peer\\]\\s*$/mi.test(text);
- const hasPrivate=/^\\s*PrivateKey\\s*=\\s*\\S+/mi.test(text),hasAddress=/^\\s*Address\\s*=\\s*\\S+/mi.test(text);
- const hasPublic=/^\\s*PublicKey\\s*=\\s*\\S+/mi.test(text),hasEndpoint=/^\\s*Endpoint\\s*=\\s*[^\\s:]+:\\d+/mi.test(text);
+ const hasInterface=/^\s*\[Interface\]\s*$/mi.test(text),hasPeer=/^\s*\[Peer\]\s*$/mi.test(text);
+ const hasPrivate=/^\s*PrivateKey\s*=\s*\S+/mi.test(text),hasAddress=/^\s*Address\s*=\s*\S+/mi.test(text);
+ const hasPublic=/^\s*PublicKey\s*=\s*\S+/mi.test(text),hasEndpoint=/^\s*Endpoint\s*=\s*[^\s:]+:\d+/mi.test(text);
  const region=$('#vpnRegion').value;
  if(!(hasInterface&&hasPeer&&hasPrivate&&hasAddress&&hasPublic&&hasEndpoint)){
   $('#wgResult').textContent='Configuration incomplete: required Interface, PrivateKey, Address, Peer, PublicKey and Endpoint fields were not all found. Nothing was saved.';
